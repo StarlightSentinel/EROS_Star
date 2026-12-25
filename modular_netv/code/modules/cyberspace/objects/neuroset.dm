@@ -8,7 +8,10 @@
 	//Temporary desc
 	desc = "A small brain-computer interface helmet, with an EEG connected to it. It looks like some kind of stupid prototype."
 	// desc = "A pair of dermal electrodes that you're supposed to wear on your head. It allows you to interface with cyberspace and other neural systems."
-	actions_types = list(/datum/action/item_action/toggle_neuroset_cable)
+	actions_types = list(
+		/datum/action/item_action/toggle_neuroset_cable,
+		/datum/action/item_action/enter_matrix,
+		)
 	action_slots = ITEM_SLOT_HANDS | ITEM_SLOT_HEAD
 
 	/// The cyberdeck this Neuroset is linked to.

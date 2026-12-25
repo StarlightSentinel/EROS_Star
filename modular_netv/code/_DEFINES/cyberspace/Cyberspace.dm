@@ -38,3 +38,6 @@
 
 /// Default Firewall Activation Threshold
 #define FIREWALL_ACTIVATION_THRESHOLD NODE_STRESS_HIGH
+
+/// Placeholder mood category for an active neural dive; cleared when the session ends.
+#define MOOD_CATEGORY_CYBERSPACE_IMMERSION "cyberspace_immersion"

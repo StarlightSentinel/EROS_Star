@@ -56,4 +56,28 @@
 	balloon_alert(user, "Dataport cable inserted.")
 	return ITEM_INTERACT_SUCCESS
 
+/obj/item/cyberdeck/proc/start_session(mob/living/carbon/human/host, obj/item/clothing/head/neuroset/neuroset)
+	if(session || !ishuman(host) || !istype(neuroset))
+		return FALSE
+
+	if(neuroset.linked_deck_ref?.resolve() != src)
+		return FALSE
+
+	var/obj/item/neuroset_connector/plug = inserted_connector_ref?.resolve()
+	if(!plug || plug != neuroset.connector)
+		balloon_alert(host, "Dataport cable is not inserted!")
+		return FALSE
+
+	session = new /datum/neural_session(src, neuroset, host)
+	if(!session.begin())
+		QDEL_NULL(session)
+		balloon_alert(host, "Connection failed!")
+		return FALSE
+
+	balloon_alert(host, "Neural link established.")
+	return TRUE
+
+
+
+
 // Add miscellaneous computer interactions eventually.
